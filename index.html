@@ -437,3 +437,35 @@
       transition: right 0.3s ease;
     }
 
+document.getElementById("cart-total");
+let total = 0;
+let count = 0;
+if (cart.length === 0) {
+list.innerHTML = 'Aún no agregaste productos.';
+countEl.textContent = "0";
+totalEl.textContent = "Bs. 0";
+return;
+}
+list.innerHTML = cart.map((item, i) => {
+total += item.price * item.qty;
+count += item.qty;
+return <div class="cart-item"> <div> <strong>${item.name}</strong><br> <small style="color:#7ed957;">Bs. ${item.price * item.qty}</small> </div> <div class="qty-controls"> <button onclick="changeQty(${i}, -1)">-</button> <span>${item.qty}</span> <button onclick="changeQty(${i}, 1)">+</button> </div> </div>;
+}).join("");
+countEl.textContent = count;
+totalEl.textContent = Bs. ${total};
+}
+function sendWhatsApp() {
+if (cart.length === 0) {
+alert("Agrega al menos un producto o promo a tu pedido.");
+return;
+}
+const name = document.getElementById("client-name").value.trim() || "Cliente";
+const address = document.getElementById("client-address").value.trim() || "Recoger en tienda";
+let total = 0;
+let lines = cart.map(item => {
+total += item.price * item.qty;
+return • ${item.qty}x ${item.name} (Bs. ${item.price * item.qty});
+}).join("\n");
+const msg = ¡Hola *Dalvia Pop Express*! 💖🥤\nQuiero hacer el siguiente pedido:\n\n${lines}\n\n*Total a pagar:* Bs. ${total}\n*Nombre:* ${name}\n*Entrega:* ${address};
+window.open(https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}, "_blank");
+}
